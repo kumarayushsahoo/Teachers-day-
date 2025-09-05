@@ -1,0 +1,329 @@
+:root{
+  --pink:#ff6ec7;
+  --purple:#7367f0;
+  --whiteglass: rgba(255,255,255,0.34);
+  --text:#1f2937;
+}
+
+/* Page background: animated colorful gradient */
+html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, system-ui, -apple-system; color:var(--text);}
+body{
+  background: linear-gradient(135deg, #ff9a9e 0%, #fbc2eb 25%, #a1c4fd 50%, #c2e9fb 75%, #e0c3fc 100%);
+  background-size: 400% 400%;
+  animation: bgAnim 14s ease infinite;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:12px;
+  box-sizing:border-box;
+}
+
+/* Container */
+.container{max-width:1000px;margin:12px auto;padding:18px;}
+
+/* Nav */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  background: linear-gradient(90deg,var(--pink),var(--purple));
+  color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+nav h2{margin:0;font-size:1.05rem}
+nav .links a{color:#fff;margin-left:12px;text-decoration:none;font-weight:700}
+nav .links a:hover{opacity:.95;transform:translateY(-2px)}
+
+/* Hero */
+.hero{
+  margin-top:14px;
+  background: var(--whiteglass);
+  padding:22px;
+  border-radius:14px;
+  text-align:center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  backdrop-filter: blur(8px);
+}
+.hero h1{font-size:1.9rem;margin:6px 0}
+.hero p{margin:6px 0 14px;color:#2b2b2b}
+
+/* Buttons */
+.btn{
+  display:inline-block;padding:12px 18px;border-radius:10px;border:none;font-weight:800;
+  color:#fff;background:linear-gradient(90deg,var(--pink),var(--purple));text-decoration:none;
+  box-shadow: 0 12px 26px rgba(115,103,240,.18);
+}
+.btn:active{transform:translateY(1px)}
+
+/* Simple page content */
+.card{
+  background:rgba(255,255,255,0.85); padding:16px;border-radius:12px; margin-top:14px;
+  box-shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+/* Puzzle page styles */
+.puzzle-wrap{display:flex;flex-direction:column;gap:12px}
+.input-row{display:flex;gap:8px;flex-wrap:wrap}
+.input-row input{flex:1;padding:12px;border-radius:10px;border:1px solid #e6e6e6;font-size:16px}
+
+/* Envelope / card */
+.envelope{width:100%;max-width:520px;margin:14px auto;position:relative;perspective:1200px}
+.envelope .flap{position:relative;width:100%;height:120px;background:linear-gradient(180deg,#fff,#fff7f0);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px}
+.envelope .card{background:linear-gradient(180deg,#fff,#fff9f2);padding:18px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.12);text-align:center;transform-origin:top;transform:translateY(20%) rotateX(-12deg);transition:transform .8s}
+.envelope.open .card{transform:translateY(0) rotateX(0)}
+.envelope.open .flap{transform:rotateX(180deg);transition:transform .9s}
+
+/* Confetti canvas covers whole screen (pointer-events none) */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+
+/* Footer */
+footer{margin-top:18px;text-align:center;color:#fff;opacity:.95}
+
+/* Small screens */
+@media (max-width:650px){
+  .hero{padding:18px}
+  nav{padding:10px}
+}
+
+/* animation */
+@keyframes bgAnim{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teacher's Day | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h2>Teacher's Day</h2>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="puzzle.html">Gift Card</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Happy Teacher's Day 🎓</h1>
+      <p>Thank you, <strong>Swain Sir</strong>, for guiding and inspiring us every day!</p>
+      <a class="btn" href="puzzle.html">Unlock Gift Card 🎁</a>
+    </div>
+
+    <div class="card">
+      <h3>Celebrate the day</h3>
+      <p>Use the gift card page to solve a small puzzle and reveal a colorful greeting. Works on phones — open in Chrome and enjoy!</p>
+    </div>
+
+    <footer>© 2025 Teacher's Day • Made with ♥ by You</footer>
+  </div>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About | Teacher's Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h2>Teacher's Day</h2>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="puzzle.html">Gift Card</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>About Teacher's Day</h1>
+      <p>Teacher's Day in India is celebrated on September 5th, the birth anniversary of Dr. Sarvepalli Radhakrishnan. Teachers shape our future by sharing knowledge, patience, and inspiration. This small site is a colorful way to thank them.</p>
+      <p>Made for <strong>Swain Sir</strong>.</p>
+    </div>
+
+    <footer>© 2025 Teacher's Day • Made with ♥ by You</footer>
+  </div>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gift Card | Teacher's Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <nav>
+    <h2>Teacher's Day</h2>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="puzzle.html">Gift Card</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>Unlock Your Gift Card</h1>
+      <p>Solve the puzzle below — then open the card to reveal your message for <strong>Swain Sir</strong>.</p>
+
+      <div class="puzzle-wrap">
+        <div><strong id="qText">Question will appear here</strong></div>
+
+        <div class="input-row">
+          <input id="answer" placeholder="Type answer here" inputmode="numeric" />
+          <button class="btn" id="checkBtn">Check</button>
+          <button class="btn" id="newQ" style="background:#fff;color:var(--purple);box-shadow:none;border:1px solid rgba(0,0,0,.06)">New Q</button>
+        </div>
+
+        <div id="feedback" style="font-weight:700;margin-top:6px;color:#333"></div>
+      </div>
+
+      <!-- Envelope / Card -->
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="card" id="gcard" style="margin-top:12px;">
+          <div style="font-size:18px;font-weight:900">🎉 Happy Teacher's Day 🎉</div>
+          <div style="margin-top:8px;font-weight:800;color:var(--purple)">Dear Swain Sir,</div>
+          <div style="margin-top:10px">Thank you for your guidance, patience and inspiration. You make learning joyful!</div>
+          <div style="margin-top:12px;font-weight:800">— Your Student</div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>© 2025 Teacher's Day • Made with ♥ by You</footer>
+  </div>
+
+<script>
+/* Simple question bank */
+const bank = [
+  {q:"If 2x + 3 = 13, x = ?", a:"5"},
+  {q:"What is 12 + 15?", a:"27"},
+  {q:"7 × 8 = ?", a:"56"},
+  {q:"Square root of 144 is ?", a:"12"},
+  {q:"LCM of 4 and 6 is ?", a:"12"},
+];
+
+let current = null;
+function pick(){
+  current = bank[Math.floor(Math.random()*bank.length)];
+  document.getElementById('qText').textContent = current.q;
+  document.getElementById('answer').value = "";
+  document.getElementById('feedback').textContent = "Solve to unlock the card.";
+}
+pick();
+document.getElementById('newQ').addEventListener('click', pick);
+
+function checkAnswer(){
+  const val = (document.getElementById('answer').value || "").trim();
+  if(val.toLowerCase() === current.a.toLowerCase()){
+    document.getElementById('feedback').textContent = "Correct! Tap the envelope to open.";
+    // enable opening by tapping envelope
+    document.getElementById('envelope').addEventListener('click', openEnvelopeOnce);
+    // optional small animation: scroll to envelope
+    document.getElementById('envelope').scrollIntoView({behavior:'smooth'});
+    startConfetti(2200);
+  } else {
+    document.getElementById('feedback').textContent = "Try again.";
+  }
+}
+document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+document.getElementById('answer').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') checkAnswer();
+});
+
+/* Envelope open */
+function openEnvelopeOnce(){
+  const env = document.getElementById('envelope');
+  if(!env.classList.contains('open')){
+    env.classList.add('open');
+  }
+}
+
+/* Confetti (simple) */
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+
+function makeConfetti(n){
+  const colors = ['#ff6ec7','#7367f0','#f59e0b','#10b981','#3b82f6','#ec4899'];
+  const arr = [];
+  for(let i=0;i<n;i++){
+    arr.push({
+      x: Math.random()*W, y: Math.random()*-H/2,
+      vx: (Math.random()-0.5)*4, vy: 2+Math.random()*4,
+      r: 6+Math.random()*8, c: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*360, vr: (Math.random()-0.5)*10
+    });
+  }
+  return arr;
+}
+let parts = [];
+let animId = null;
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of parts){
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot * Math.PI/180);
+    ctx.fillStyle = p.c;
+    ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*1.6);
+    ctx.restore();
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr * 0.02;
+    if(p.y > H + 50){ p.y = -20; p.x = Math.random()*W; }
+  }
+  animId = requestAnimationFrame(draw);
+}
+function startConfetti(duration=2000){
+  parts = makeConfetti(Math.min(200, Math.floor(W/6)));
+  if(animId) cancelAnimationFrame(animId);
+  draw();
+  setTimeout(()=>{ cancelAnimationFrame(animId); ctx.clearRect(0,0,W,H); }, duration);
+}
+</script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact | Teacher's Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h2>Teacher's Day</h2>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="puzzle.html">Gift Card</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="11">
+    <div class="card">
+      <h1>Contact</h1>
+      <p>Made by Ayush .</p>
+      <p>Email: youremail@example.com</p>
+    </div>
+
+    <footer>© 2025 Teacher's Day • Made with ♥ by You</footer>
+  </div>
+</body>
+</html>
